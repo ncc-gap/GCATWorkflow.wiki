@@ -15,14 +15,19 @@ GenomonPipeline dna ラインと同格を目指していますが、pmsingnature
 SV および mutation call はステージだけありますが、中身がダミーですので、別途作成する必要があります。
 [fastq], [bam_tofastq], [bam_import], [qc] はちゃんと作りました。
 
+![](images/dag_dna.png)
 
  2. rna パイプライン
 GenomonPipeline rna ラインとは別物です。SRA iravプロジェクトで使用していた STAR(2.7.3a) と expression を搭載しています。
 入力にシングルリードを許可していることが特徴です。
 
+![](images/dag_rna.png)
+
  3. germ パイプライン
 [parabrics 互換スクリプト](https://github.com/kyamamot/module_box/tree/master/compat-parabricks) を使用したパイプライン。  
 アラインメントステージで cram を作成します。
+
+![](images/dag_germ.png)
 
 ## 使い方
 
