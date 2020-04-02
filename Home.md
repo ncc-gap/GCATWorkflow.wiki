@@ -31,8 +31,8 @@ GenomonPipeline rna ラインとは別物です。SRA iravプロジェクトで�
 shirokane もしくは DDBJ スパコンで動作させることを想定していますが、 dryrun だけならローカルマシンにインストールすることも可能です。
 
 ```
-git clone -b snakemake https://github.com/Genomon-Project/GenomonPipeline.git GenomonPipeline_snakemake
-cd GenomonPipeline_snakemake
+git clone https://github.com/ncc-ccat-gap/GCATWorkflow.git
+cd GCATWorkflow
 python setup.py install
 ```
 
