@@ -55,7 +55,7 @@ mutation や qc など既存ステージを参考にステージを追加しま�
 
 ## 新しいワークフローを追加する
 
-１．ワークフローのサブコマンド名を決める  
+１．ワークフロー名を決める  
 →ここでは somatic とします。
 
 ２．scripts/genomon_pipeline/ ディレクトリ配下に somatic ディレクトリを作成し、既存のワークフローディレクトリの中身を一式コピーする。  
@@ -70,7 +70,7 @@ mutation や qc など既存ステージを参考にステージを追加しま�
 
 ３．scripts/genomon_pipeline/somatic/sample_conf.py を編集します。
 
-ステージに合わせて変更します。
+ステージに合わせて変更します。  
 上述の「既存のワークフローに対し新しいステージを追加する」を参照してください。
 
 ４．scripts/genomon_pipeline/somatic/configure.py を編集します。
