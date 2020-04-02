@@ -28,7 +28,7 @@ scripts/genomon_pipeline/cores ディレクトリ配下は共通関数です。
 
 ## 既存のステージを仕様変更する
 
-前述のとおり、各ステージは scripts/genomon_pipeline/resource/**.py にあります。  
+前述のとおり、各ステージは scripts/genomon_pipeline/resource/xx.py にあります。  
 適宜変更してください。
 
 ## 既存のワークフローに対し新しいステージを追加する
