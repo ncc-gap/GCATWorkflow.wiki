@@ -50,7 +50,7 @@ mutation や qc ステージを参考に追加するステージをコールす�
 
 ４．scripts/genomon_pipeline/xx/data/snakemake.txt を編集します。
 
-mutation や qc ステージを参考に追加するステージを追加します。
+mutation や qc ステージを参考にステージを追加します。
 
 ## 新しいワークフローを追加する
 
