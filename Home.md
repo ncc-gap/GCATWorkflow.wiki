@@ -5,26 +5,26 @@ Welcome to the GCATWorkflow wiki!
 
 ## G-CAT Workflow とは
 [GenomonPipeline](https://github.com/Genomon-Project/GenomonPipeline) と（ある程度の）互換性を持つゲノム解析パイプラインです。  
-GenomonPipeline ではパイプライン制御パッケージとして [Ruffus](http://www.ruffus.org.uk/) を使用していましたが、G-CAT Workflow では [Snakemake](https://snakemake.readthedocs.io/en/stable/) を使用しています。  
+GenomonPipeline ではタスク制御パッケージとして [Ruffus](http://www.ruffus.org.uk/) を使用していましたが、G-CAT Workflow では [Snakemake](https://snakemake.readthedocs.io/en/stable/) を使用しています。  
 
 ## G-CAT Workflow のワークフロー
 2020/4/2 現在で G-CAT Workflow には以下3つのワークフローが実装されています。
 
- 1. dna パイプライン
+ 1. dna ワークフロー
 GenomonPipeline dna ラインと同格を目指していますが、pmsingnature, post_analysis, paplot は未搭載です。  
 [sv] および [mutation] はステージだけありますが、中身がダミーですので、別途作成する必要があります。
 [fastq], [bam_tofastq], [bam_import], [qc] はちゃんと作りました。
 
 ![](images/dag_dna.png)
 
- 2. rna パイプライン
+ 2. rna ワークフロー
 GenomonPipeline rna ラインとは別物です。SRA iravプロジェクトで使用していた STAR(2.7.3a) と expression を搭載しています。
 入力にシングルリードを許可していることが特徴です。
 
 ![](images/dag_rna.png)
 
- 3. germ パイプライン
-[parabrics 互換スクリプト](https://github.com/kyamamot/module_box/tree/master/compat-parabricks) を使用したパイプライン。  
+ 3. germ ワークフロー
+[parabrics 互換スクリプト](https://github.com/kyamamot/module_box/tree/master/compat-parabricks) を使用したワークフロー。  
 アラインメントステージで cram を作成します。
 
 ![](images/dag_germ.png)
@@ -58,7 +58,7 @@ $HOME/.local/bin/genomon_pipeline
 
 ### サンプルシート (.csv) の記入方法
 基本的には GenomonPipeline と同じです。  
-解析ステージは各パイプラインによって多少異なります。  
+解析ステージは各ワークフローによって多少異なります。  
 サンプルは以下にありますので、参考にしてください。
 
 ```
@@ -68,7 +68,7 @@ GCATWorkflow/tests/
  - germ_sample.csv
 ```
 
-※ rna パイプラインではシングルリードの入力を許可していますので、従来の [bam_tofastq] を分割して [bam_tofastq_pair], [bam_tofastq_single] と変更しています。
+※ rna ワークフローではシングルリードの入力を許可していますので、従来の [bam_tofastq] を分割して [bam_tofastq_pair], [bam_tofastq_single] と変更しています。
 
 ### 設定ファイル (.cfg) の記入方法
 GenomonPipeline よりは GenomonPipeline_cloud に近いです。
@@ -93,7 +93,7 @@ genomon_pipeline dna ./test/5929_sample.csv ${output_dir} ./test/dna_genomon.cfg
 ```
 
 **※ 現在は configure の役割しか果たしません。**  
-**パイプラインを実行するためには次の snakemake コマンドを実行する必要があります。**  
+**ワークフローを実行するためには次の snakemake コマンドを実行する必要があります。**  
 
 ６．出力先ディレクトリに移動して snakemake コマンドを実行します。
 ```
@@ -112,12 +112,4 @@ snakemake -n
 snakemake --forceall
 ```
 
-※1 より詳しいオプションは [snakemake 公式](https://snakemake.readthedocs.io/en/stable/executing/cli.html) を参照してください。  
-※2 将来的には snakemake コマンドを genomon_pipeline コマンドに入れ込むことも可能です。
-詳しいオプションは [snakemake 公式](https://snakemake.readthedocs.io/en/stable/api_reference/snakemake.html) を参照してください。 
-
-Pythonソースコード例
-```
-import snakemake
-success = snakemake.snakemake(wdir + '/snakefile', workdir = wdir, dryrun = True) 
-```
+※ より詳しいオプションは [snakemake 公式](https://snakemake.readthedocs.io/en/stable/executing/cli.html) を参照してください。  
