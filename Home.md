@@ -10,22 +10,22 @@ GenomonPipeline ではタスク制御パッケージとして [Ruffus](http://ww
 ## G-CAT Workflow のワークフロー
 2020/4/2 現在で G-CAT Workflow には以下3つのワークフローが実装されています。
 
- 1. dna ワークフロー
+ 1. dna ワークフロー  
 GenomonPipeline dna ラインと同格を目指していますが、pmsingnature, post_analysis, paplot は未搭載です。  
-[sv] および [mutation] はステージだけありますが、中身がダミーですので、別途作成する必要があります。
-[fastq], [bam_tofastq], [bam_import], [qc] はちゃんと作りました。
+[sv] および [mutation] はステージだけありますが、中身がダミーですので、別途作成する必要があります。  
+[fastq], [bam_tofastq], [bam_import], [qc] はちゃんと作りました。  
 
 ![](images/dag_dna.png)
 
- 2. rna ワークフロー
-GenomonPipeline rna ラインとは別物です。SRA iravプロジェクトで使用していた STAR(2.7.3a) と expression を搭載しています。
-入力にシングルリードを許可していることが特徴です。
+ 2. rna ワークフロー  
+GenomonPipeline rna ラインとは別物です。SRA iravプロジェクトで使用していた STAR(2.7.3a, SRA irav の STAR は 2.7.2b) と expression を搭載しています。  
+入力にシングルリードを許可していることが特徴です。  
 
 ![](images/dag_rna.png)
 
- 3. germ ワークフロー
-[parabrics 互換スクリプト](https://github.com/kyamamot/module_box/tree/master/compat-parabricks) を使用したワークフロー。  
-アラインメントステージで cram を作成します。
+ 3. germ ワークフロー  
+[parabrics 互換スクリプト](https://github.com/kyamamot/module_box/tree/master/compat-parabricks) を使用したワークフローです。  
+アラインメントステージで cram を作成します。  
 
 ![](images/dag_germ.png)
 
