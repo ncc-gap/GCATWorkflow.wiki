@@ -83,11 +83,11 @@ GCATWorkflow/tests/
 
 ### 実行方法
 
-１．必要なコンテナイメージを singularity pull しておきます。
-２．必要なライブラリを用意します。
-３．必要なシーケンスデータを用意します。
-４．サンプルシートを設定ファイルを作成します。
-５．genomon_pipeline コマンドを実行します。
+１．必要なコンテナイメージを singularity pull しておきます。  
+２．必要なライブラリを用意します。  
+３．必要なシーケンスデータを用意します。  
+４．サンプルシートを設定ファイルを作成します。  
+５．genomon_pipeline コマンドを実行します。  
 ```
 genomon_pipeline dna ./test/5929_sample.csv ${output_dir} ./test/dna_genomon.cfg
 ```
