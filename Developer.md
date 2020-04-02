@@ -9,7 +9,7 @@ scripts/ にはソースコードが、tests/ にはテストコードおよび�
 ![](images/tree.png)
 
  - data/snakefile.txt ... ワークフローの本体です。configure のとき、出力ディレクトリに snakefile としてコピーされます。
- - resource/**.py ... 各ステージの実行スクリプトを作成します。
+ - resource/xx.py ... 各ステージの実行スクリプトを作成します。
  - configure.py ... congiure のとき、config.yml を作成します。 (出力ディレクトリの作成や bam と fastq のリンク作成も行います)
  - sample_conf.py ... サンプルシート解読を行います。
 
@@ -19,8 +19,8 @@ scripts/genomon_pipeline/cores ディレクトリ配下は共通関数です。
 ## ワークフロー編集における基本的な考え方
 
 １．各タスクは "genomon_runner" で実行します。  
-各ステージ (resourceディレクトリ配下) ではこの "genomon_runner" に入力するための shell_xx.sh, singularity_xx.sh, conf_xx.yaml を作成します。  
-まずは手動で shell_xx.sh, singularity_xx.sh, conf_x.yaml 3点セットを作成し、 "genomon_runner" で正しく動作することを確認したのち、ソースコードの編集を行うのが良いでしょう。
+各ステージ (resourceディレクトリ配下) ではこの "genomon_runner" に入力するための shell_xx.sh, singularity_xx.sh, conf_xx.yml を作成します。  
+まずは手動で shell_xx.sh, singularity_xx.sh, conf_x.yml 3点セットを作成し、 "genomon_runner" で正しく動作することを確認したのち、ソースコードの編集を行うのが良いでしょう。
 
 ２．実際のワークフローは snakefile と config.yml で制御します。  
 各ワークフローの config.py では config.yml を生成しています。  
