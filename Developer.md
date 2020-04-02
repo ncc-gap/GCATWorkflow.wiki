@@ -24,7 +24,7 @@ scripts/genomon_pipeline/cores ディレクトリ配下は共通関数です。
 
 ２．実際のワークフローは snakefile と config.yml で制御します。  
 各ワークフローの config.py では config.yml を生成しています。  
-まずは snakefile と config.yml を手動で編集したのち "snakemake -n" コマンドで正しく動作することを確認したのち、ソースコードの編集を行うのが良いでしょう。
+まずは snakefile と config.yml を手動で編集したのち "snakemake -n" コマンドで正しく動作させて、snakefile, config.yml の完成形を把握してから、ソースコードの編集を行うのが良いでしょう。
 
 ## 既存のステージを仕様変更する
 
