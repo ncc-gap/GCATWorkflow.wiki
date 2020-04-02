@@ -12,7 +12,7 @@ GenomonPipeline ではパイプライン制御パッケージとして [Ruffus](
 
  1. dna パイプライン
 GenomonPipeline dna ラインと同格を目指していますが、pmsingnature, post_analysis, paplot は未搭載です。  
-SV および mutation call はステージだけありますが、中身がダミーですので、別途作成する必要があります。
+[sv] および [mutation] はステージだけありますが、中身がダミーですので、別途作成する必要があります。
 [fastq], [bam_tofastq], [bam_import], [qc] はちゃんと作りました。
 
 ![](images/dag_dna.png)
@@ -91,6 +91,10 @@ GCATWorkflow/tests/
 ```
 genomon_pipeline dna ./test/5929_sample.csv ${output_dir} ./test/dna_genomon.cfg
 ```
+
+**※ 現在は configure の役割しか果たしません。**  
+**パイプラインを実行するためには次の snakemake コマンドを実行する必要があります。**  
+
 ６．出力先ディレクトリに移動して snakemake コマンドを実行します。
 ```
 cd ${output_dir}
@@ -106,4 +110,14 @@ snakemake -n
 再実行するとき
 ```
 snakemake --forceall
+```
+
+※1 より詳しいオプションは [snakemake 公式](https://snakemake.readthedocs.io/en/stable/executing/cli.html) を参照してください。  
+※2 将来的には snakemake コマンドを genomon_pipeline コマンドに入れ込むことも可能です。
+詳しいオプションは [snakemake 公式](https://snakemake.readthedocs.io/en/stable/api_reference/snakemake.html) を参照してください。 
+
+Pythonソースコード例
+```
+import snakemake
+success = snakemake.snakemake(wdir + '/snakefile', workdir = wdir, dryrun = True) 
 ```
