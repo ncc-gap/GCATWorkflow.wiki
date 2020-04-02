@@ -41,8 +41,9 @@ analysis stage をステージに合わせて編集します。
 
 ２．scripts/genomon_pipeline/xx/configure.py を編集します。
 
-さらに、ステージに合わせて変更します。
-mutation や qc ステージを参考に追加するステージをコールするよう変更します。
+mutation や qc ステージなど既存のステージを参考に、追加するステージをコールするよう変更します。  
+ペアのノーマルサンプルやコントロールパネルがない場合は、rna/expression をもとにするのが良いでしょう。  
+※ dna/qc は bamstats と coverage に分岐したのち、merge する 3 ステップですので、すなおなルートではありません。  
 
 ３．scripts/genomon_pipeline/xx/resource 配下にステージを追加します。
 
@@ -50,7 +51,7 @@ mutation や qc ステージを参考に追加するステージをコールす�
 
 ４．scripts/genomon_pipeline/xx/data/snakemake.txt を編集します。
 
-mutation や qc ステージを参考にステージを追加します。
+mutation や qc など既存ステージを参考にステージを追加します。
 
 ## 新しいワークフローを追加する
 
