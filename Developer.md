@@ -6,7 +6,7 @@ GCATWorkflow パッケージは scripts/ と tests/ ディレクトリから構�
 scripts/ にはソースコードが、tests/ にはテストコードおよびサンプルシート、設定ファイルサンプルが入っています。  
 各ワークフローのソースコードは scripts/genomon_pipeline/ 配下のディレクトリにワークフロー名のディレクトリに配置されています。
 
-![](images/tree.png)
+![](images/tree-detail.png)
 
  - data/snakefile.txt ... ワークフローの本体です。configure のとき、出力ディレクトリに snakefile としてコピーされます。
  - resource/xx.py ... 各ステージの実行スクリプトを作成します。
