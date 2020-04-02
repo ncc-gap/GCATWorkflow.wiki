@@ -33,24 +33,24 @@ scripts/genomon_pipeline/cores ディレクトリ配下は共通関数です。
 
 ## 既存のワークフローに対し新しいステージを追加する
 
-１．scripts/genomon_pipeline/somatic/sample_conf.py を編集します。
+１．scripts/genomon_pipeline/xx/sample_conf.py を編集します。
 
 ステージに合わせて変更します。  
 よほどのことがない限り [bam_import] [bam_tofastq] [fastq] を編集する必要はないでしょう。  
 analysis stage をステージに合わせて編集します。
 
-２．scripts/genomon_pipeline/somatic/configure.py を編集します。
+２．scripts/genomon_pipeline/xx/configure.py を編集します。
 
 さらに、ステージに合わせて変更します。
 mutation や qc ステージを参考に追加するステージをコールするよう変更します。
 
-３．scripts/genomon_pipeline/somatic/resource 配下にステージを追加します。
+３．scripts/genomon_pipeline/xx/resource 配下にステージを追加します。
 
 上述の「既存のステージを仕様変更する」を参照してください。
 
-４．scripts/genomon_pipeline/somatic/data/snakemake.txt を編集します。
+４．scripts/genomon_pipeline/xx/data/snakemake.txt を編集します。
 
-mutation や qc ステージを参考に追加するステージ追加します。
+mutation や qc ステージを参考に追加するステージを追加します。
 
 ## 新しいワークフローを追加する
 
