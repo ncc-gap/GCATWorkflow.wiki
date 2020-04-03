@@ -41,21 +41,6 @@ cd GCATWorkflow
 python setup.py install
 ```
 
-注意：今回からパッケージ管理ライブラリを dstutils から setuptools に変更しました。前世代のgenomon_pipeline がインストールされているとうまく動きませんので、手動で削除してからインストールしてください。
-
-インストール先の確認方法
-```
-$ which genomon_pipeline
-$HOME/.local/bin/genomon_pipeline
-```
-
-上記よりインストール先は `$HOME/.local/` と分かりましたので、その配下の以下ファイルおよびディレクトリを削除します。  
-※ lib のパスはPYTHON環境によって変わる可能性があります。
-```
- - bin/genomon_pipeline
- - lib/python${PYTHON-VERSION}/site-packages/genomon_pipeline*
-```
-
 ### サンプルシート (.csv) の記入方法
 基本的には GenomonPipeline と同じです。  
 解析ステージは各ワークフローによって多少異なります。  
@@ -76,9 +61,9 @@ GenomonPipeline よりは GenomonPipeline_cloud に近いです。
 
 ```
 GCATWorkflow/tests/
- - dna_genomon.cfg
- - rna_genomon.cfg
- - germ_genomon.cfg
+ - dna_gcat.cfg
+ - rna_gcat.cfg
+ - germ_gcat.cfg
 ```
 
 ### 実行方法
@@ -87,9 +72,9 @@ GCATWorkflow/tests/
 ２．必要なライブラリを用意します。  
 ３．必要なシーケンスデータを用意します。  
 ４．サンプルシートと設定ファイルを作成します。  
-５．genomon_pipeline コマンドを実行します。  
+５．gcat_workflow コマンドを実行します。  
 ```
-genomon_pipeline dna ./test/5929_sample.csv ${output_dir} ./test/dna_genomon.cfg
+gcat_workflow dna ./test/5929_sample.csv ${output_dir} ./test/dna_gcat.cfg
 ```
 
 **※ 現在は configure の役割しか果たしません。**  
@@ -113,3 +98,38 @@ snakemake --forceall
 ```
 
 ※ より詳しいオプションは [snakemake 公式](https://snakemake.readthedocs.io/en/stable/executing/cli.html) を参照してください。  
+
+## 再実行時に実行されるジョブ
+
+
+| No | 内容                               | 手順１(configure)     | 手順２(make)         | 結果     |
+|---:|:-----------------------------------|:----------------------|:---------------------|:---------|
+|  1 | 初回実行                           | gcat_workflow command | snakemake            | 全実行   |
+|  2 | 1の後、再実行                      | ---                   | snakemake            | 実行なし |
+|  3 | 1の後、再実行 (forceall)           | ---                   | snakemake --forceall | 全実行   |
+|  4 | 1の後、再度configure               | gcat_workflow command | snakemake            | 実行なし |
+|  5 | 1の後、ファイルを消して再実行      | rm join/all.txt sv/5929_tumor/5929_tumor.txt | snakemake | 削除分のみ実行 |
+|  6 | 1の後、サンプル追加後、再configure | サンプルシートの [bam_import] と [qc] に新しいサンプルを追記してから、 gcat_workflow command | snakemake | 追加分のみ実行|
+
+### snakemake 実行中にCtrl-C で中断するか？
+
+Ctrl-Cで止まるが、ジョブは止まらないので、手動で消すか終了するのを待つ。 再実行は以下どちらかで可能
+
+ * --forceallをつけて実行
+ * 再度configure
+
+snakemakeのエラーメッセージがでたら指示に従う
+```
+Building DAG of jobs... 
+IncompleteFilesException: The files below seem to be incomplete. If you are sure that certain files are not incomplete, mark them as complete with
+
+snakemake --cleanup-metadata <filenames>
+To re-generate the files rerun your command with the --rerun-incomplete flag. 
+Incomplete files: star/MCF-7_fq/MCF-7_fq.Aligned.sortedByCoord.out.bam
+```
+
+この場合、以下を実行する
+```
+snakemake --cleanup-metadata star/MCF-7_fq/MCF-7_fq.Aligned.sortedByCoord.out.bam
+```
+
