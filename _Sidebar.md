@@ -15,6 +15,7 @@
  - [既存のステージを仕様変更する](https://github.com/ncc-ccat-gap/GCATWorkflow/wiki/Developer#%E6%97%A2%E5%AD%98%E3%81%AE%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%82%92%E4%BB%95%E6%A7%98%E5%A4%89%E6%9B%B4%E3%81%99%E3%82%8B)
  - [既存のワークフローに対し新しいステージを追加する](https://github.com/ncc-ccat-gap/GCATWorkflow/wiki/Developer#%E6%97%A2%E5%AD%98%E3%81%AE%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AB%E5%AF%BE%E3%81%97%E6%96%B0%E3%81%97%E3%81%84%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B)
  - [新しいワークフローを追加する](https://github.com/ncc-ccat-gap/GCATWorkflow/wiki/Developer#%E6%96%B0%E3%81%97%E3%81%84%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B)
+ - [TIPS](https://github.com/ncc-ccat-gap/GCATWorkflow/wiki/Developer#tips)
  - [TODO](https://github.com/ncc-ccat-gap/GCATWorkflow/wiki/Developer#todo)
 
 
