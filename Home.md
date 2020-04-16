@@ -35,6 +35,12 @@ GenomonPipeline rna ラインとは別物です。SRA iravプロジェクトで�
 
 shirokane もしくは DDBJ スパコンで動作させることを想定していますが、 dryrun だけならローカルマシンにインストールすることも可能です。
 
+DRMAA_LIBRARY_PATH を設定しておく (shirokaneの場合)
+```
+export DRMAA_LIBRARY_PATH=/geadmin/N1GE/lib/lx-amd64/libdrmaa.so.1.0
+```
+
+python3でインストール
 ```
 git clone https://github.com/ncc-ccat-gap/GCATWorkflow.git
 cd GCATWorkflow
