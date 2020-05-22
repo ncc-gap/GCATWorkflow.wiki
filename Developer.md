@@ -3,7 +3,7 @@
 ## ディレクトリ構成
 
 GCATWorkflow パッケージは scripts/ と tests/ ディレクトリから構成されています。  
-scripts/ にはソースコードが、tests/ にはテストコードおよびサンプルシート、設定ファイルサンプルが入っています。  
+scripts/ にはソースコードが、tests/ にはテストコードが入っています。  
 各ワークフローのソースコードは scripts/gcat_workflow/ 配下のディレクトリにワークフロー名のディレクトリに配置されています。
 
 ![](images/tree-detail.png)

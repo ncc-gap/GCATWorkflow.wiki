@@ -26,6 +26,7 @@ GenomonPipeline rna ラインとは別物です。SRA iravプロジェクトで�
  3. germ ワークフロー  
 [parabrics 互換スクリプト](https://github.com/kyamamot/module_box/tree/master/compat-parabricks) を使用したワークフローです。  
 アラインメントステージで cram を作成します。  
+parabricks が使用可能な環境ではparabricks が使用可能になりました。(2020.05.22)  
 
 ![](images/dag_germ.png)
 
@@ -44,27 +45,13 @@ python setup.py install
 ### サンプルシート (.csv) の記入方法
 基本的には GenomonPipeline と同じです。  
 解析ステージは各ワークフローによって多少異なります。  
-サンプルは以下にありますので、参考にしてください。
 
-```
-GCATWorkflow/tests/
- - dna_sample.csv
- - rna_sample.csv
- - germ_sample.csv
-```
-
-※ rna ワークフローではシングルリードの入力を許可していますので、従来の [bam_tofastq] を分割して [bam_tofastq_pair], [bam_tofastq_single] と変更しています。
+※ サンプルは管理者までお問い合わせください。
 
 ### 設定ファイル (.cfg) の記入方法
 GenomonPipeline よりは GenomonPipeline_cloud に近いです。
-サンプルは以下にありますので、参考にしてください。
 
-```
-GCATWorkflow/tests/
- - dna_gcat.cfg
- - rna_gcat.cfg
- - germ_gcat.cfg
-```
+※ サンプルは管理者までお問い合わせください。
 
 ### 実行方法
 
@@ -73,6 +60,7 @@ GCATWorkflow/tests/
 ３．必要なシーケンスデータを用意します。  
 ４．サンプルシートと設定ファイルを作成します。  
 ５．gcat_workflow コマンドを実行します。  
+
 ```
 gcat_workflow dna ./test/5929_sample.csv ${output_dir} ./test/dna_gcat.cfg
 ```
@@ -80,7 +68,16 @@ gcat_workflow dna ./test/5929_sample.csv ${output_dir} ./test/dna_gcat.cfg
 **※ 現在は configure の役割しか果たしません。**  
 **ワークフローを実行するためには次の snakemake コマンドを実行する必要があります。**  
 
+runner について
+
+ジョブ管理ツールを以下より選択することができます。
+
+ - DRMAA (デフォルト)
+ - qsub
+ - slurm
+
 ６．出力先ディレクトリに移動して snakemake コマンドを実行します。
+
 ```
 cd ${output_dir}
 # 10並列での実行例
