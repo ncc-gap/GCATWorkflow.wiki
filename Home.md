@@ -4,31 +4,33 @@ Welcome to the GCATWorkflow wiki!
 このページでは G-CAT Workflow について、 G-CAT Workflow の将来の開発者に対する使い方とワークフローの作成方法を記述するものです。
 
 ## G-CAT Workflow とは
-[GenomonPipeline](https://github.com/Genomon-Project/GenomonPipeline) と（ある程度の）互換性を持つゲノム解析パイプラインです。  
-GenomonPipeline ではタスク制御パッケージとして [Ruffus](http://www.ruffus.org.uk/) を使用していましたが、G-CAT Workflow では [Snakemake](https://snakemake.readthedocs.io/en/stable/) を使用しています。  
+
+以下特徴を持つゲノム解析パイプラインです。  
+ - 各ステージは singularity イメージを使用します。
+ - ワークフロー制御に snakemake を使用しています。
+ - parabricks 環境下では pbrun が使用可能です。(germline, somatic パイプラインのみ)
 
 ## G-CAT Workflow のワークフロー
-2020/4/2 現在で G-CAT Workflow には以下3つのワークフローが実装されています。
+2020/6/2 現在、G-CAT Workflow には以下3つのワークフローが実装されています。
 
- 1. dna ワークフロー  
-GenomonPipeline dna ラインと同格を目指していますが、pmsingnature, post_analysis, paplot は未搭載です。  
-[sv] および [mutation] はステージだけありますが、中身がダミーですので、別途作成する必要があります。  
-[fastq], [bam_tofastq], [bam_import], [qc] はちゃんと作りました。  
-
-![](images/dag_dna.png)
-
- 2. rna ワークフロー  
-GenomonPipeline rna ラインとは別物です。SRA iravプロジェクトで使用していた STAR(2.7.3a, SRA irav の STAR は 2.7.2b) と expression を搭載しています。  
+ 1. rna ワークフロー  
+[GenomonPipeline](https://github.com/Genomon-Project/GenomonPipeline) の fusionsufion および SRA iravプロジェクトで使用していた STAR(2.7.3a, SRA irav の STAR は 2.7.2b) と expression, iravnet を搭載しています。  
 入力にシングルリードを許可していることが特徴です。  
 
 ![](images/dag_rna.png)
 
- 3. germ ワークフロー  
+ 2. germline ワークフロー  
 [parabrics 互換スクリプト](https://github.com/kyamamot/module_box/tree/master/compat-parabricks) を使用したワークフローです。  
 アラインメントステージで cram を作成します。  
 parabricks が使用可能な環境ではparabricks が使用可能になりました。(2020.05.22)  
 
-![](images/dag_germ.png)
+![](images/dag_germline.png)
+
+ 3. somatic ワークフロー  (開発中)
+[parabrics 互換スクリプト](https://github.com/kyamamot/module_box/tree/master/compat-parabricks) を使用したワークフローです。  
+アラインメントステージで cram を作成します。  
+
+![](images/dag_somatic.png)
 
 ## 使い方
 
@@ -36,7 +38,9 @@ parabricks が使用可能な環境ではparabricks が使用可能になりま�
 
 shirokane もしくは DDBJ スパコンで動作させることを想定していますが、 dryrun だけならローカルマシンにインストールすることも可能です。
 
-DRMAA_LIBRARY_PATH を設定しておく (shirokaneの場合)
+DRMAA_LIBRARY_PATH を設定しておく (drmaaを使用する場合)
+
+shirokaneの例
 ```
 export DRMAA_LIBRARY_PATH=/geadmin/N1GE/lib/lx-amd64/libdrmaa.so.1.0
 ```
@@ -68,13 +72,13 @@ GenomonPipeline よりは GenomonPipeline_cloud に近いです。
 ５．gcat_workflow コマンドを実行します。  
 
 ```
-gcat_workflow dna ./test/5929_sample.csv ${output_dir} ./test/dna_gcat.cfg
+gcat_workflow {germline | somatic | rna} /path/to/samplesheet.csv ${output_dir} /path/to/configure.cfg
 ```
 
 **※ 現在は configure の役割しか果たしません。**  
 **ワークフローを実行するためには次の snakemake コマンドを実行する必要があります。**  
 
-runner について
+--runner オプションについて
 
 ジョブ管理ツールを以下より選択することができます。
 
