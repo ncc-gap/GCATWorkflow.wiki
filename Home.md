@@ -61,6 +61,10 @@ python setup.py install
 ### 設定ファイル (.cfg) の記入方法
 GenomonPipeline よりは GenomonPipeline_cloud に近いです。
 
+ * [germline テンプレート](https://github.com/ncc-ccat-gap/GCATWorkflow/wiki/Sample_sheet_template#germline)
+ * [somatic テンプレート](https://github.com/ncc-ccat-gap/GCATWorkflow/wiki/Sample_sheet_template#somatic)
+ * [rna テンプレート](https://github.com/ncc-ccat-gap/GCATWorkflow/wiki/Sample_sheet_template#rna)
+
 ※ サンプルは管理者までお問い合わせください。
 
 ### 実行方法
