@@ -67,7 +67,7 @@ tumor2,/path/to/tumor2.metadata.txt
 複数行入力可能
 
 ```
-@RG\tID:5929Tumor\tPL:na\tLB:ILLUMINA\tSM:5929Tumor\tPU:na
+@RG\tID:tumor1\tPL:na\tLB:ILLUMINA\tSM:tumor1\tPU:na
 ```
 
 ***
@@ -157,12 +157,6 @@ sampleA,DRR123456
 # --------------------------
 # 2. データ解析
 # --------------------------
-[qc]
-tumor1
-tumor2
-pool1
-pool2
-pool3
 
 [expression]
 tumor1
@@ -174,6 +168,9 @@ tumor1
 tumor1
 
 [iravnet]
+tumor1
+
+[juncmut]
 tumor1
 
 [kallisto]

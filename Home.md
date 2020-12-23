@@ -11,7 +11,7 @@ Welcome to the GCATWorkflow wiki!
  - parabricks 環境下では pbrun が使用可能です。(germline, somatic パイプラインのみ)
 
 ## G-CAT Workflow のワークフロー
-2020/6/2 現在、G-CAT Workflow には以下3つのワークフローが実装されています。
+2020/12/23 現在、G-CAT Workflow には以下3つのワークフローが実装されています。
 
  1. rna ワークフロー  
 [GenomonPipeline](https://github.com/Genomon-Project/GenomonPipeline) の fusionsufion および SRA iravプロジェクトで使用していた STAR(2.7.3a, SRA irav の STAR は 2.7.2b) と expression, iravnet を搭載しています。  
