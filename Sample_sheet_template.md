@@ -37,9 +37,6 @@ tumor4
 [collect_multiple_metrics]
 tumor1
 
-[haplotypecaller_parabricks]
-tumor1
-
 [manta]
 tumor1
 
@@ -48,6 +45,29 @@ tumor1
 
 [melt]
 tumor1
+
+# ------------------------------------
+# 3. データ解析 (HaplotypeCaller)
+# ------------------------------------
+# HaplotypeCaller を実行する場合はサンプル毎に別途リードグループファイルを用意し
+# [readgroup] に記載する
+
+[haplotypecaller_parabricks]
+tumor1
+tumor2
+
+[readgroup]
+tumor1,/path/to/tumor1.metadata.txt
+tumor2,/path/to/tumor2.metadata.txt
+```
+
+リードグループファイルの記載例
+
+`bwa mem` コマンドの `-R` オプションに使用できる形式で記載すること  
+複数行入力可能
+
+```
+@RG\tID:5929Tumor\tPL:na\tLB:ILLUMINA\tSM:5929Tumor\tPU:na
 ```
 
 ***
@@ -129,6 +149,10 @@ pool2,/path/to/pool2/pool2.Aligned.sortedByCoord.out.bam
 
 [bam_import]
 pool3,/path/to/pool3/pool3.Aligned.sortedByCoord.out.bam
+
+# SRA から取得する場合、RUNIDを記載する
+[sra_fastq_dump]
+sampleA,DRR123456
 
 # --------------------------
 # 2. データ解析

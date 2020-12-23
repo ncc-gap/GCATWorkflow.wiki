@@ -19,6 +19,10 @@ Welcome to the GCATWorkflow wiki!
 
 ![](images/dag_rna.png)
 
+入力として [sra_fastq_dump] に対応しています。
+
+![](images/dag_rna_sradump.png)
+
  2. germline ワークフロー  
 [parabrics 互換スクリプト](https://github.com/kyamamot/module_box/tree/master/compat-parabricks) を使用したワークフローです。  
 アラインメントステージで cram を作成します。  
