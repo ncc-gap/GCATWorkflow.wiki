@@ -96,10 +96,12 @@ gcat_workflow {germline | somatic | rna} /path/to/samplesheet.csv ${output_dir} 
 
 ６．出力先ディレクトリに移動して snakemake コマンドを実行します。
 
+※途中からやり直すときも同じコマンドです。成功したジョブは自動で飛ばします。
+
 ```
 cd ${output_dir}
 # 10並列での実行例
-snakemake --cores 10
+snakemake --cores 10 -k
 ```
 
 dry-run するとき
@@ -107,7 +109,7 @@ dry-run するとき
 snakemake -n
 ```
 
-再実行するとき
+再実行するとき(最初からすべてやり直す)
 ```
 snakemake --forceall
 ```
