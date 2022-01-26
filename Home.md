@@ -71,6 +71,15 @@ GenomonPipeline よりは GenomonPipeline_cloud に近いです。
 
 ※ サンプルは管理者までお問い合わせください。
 
+ 1. parabricks との対応  
+
+GCATWorkflowはparabricksに対応していますが、parabricksが無いときはGATKのコマンドを使用するように設計しています。
+サンプルシートとconfigファイルの [section] の対応は以下です。
+
+![](images/parabricks_table.png)
+
+※ 記載外のセクションは parabricks モード無し
+
 ### 実行方法
 
 １．必要なコンテナイメージを singularity pull しておきます。  

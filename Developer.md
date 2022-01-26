@@ -9,6 +9,7 @@ scripts/ にはソースコードが、tests/ にはテストコードが入っ�
 ![](images/tree-detail.png)
 
  - data/snakefile.txt ... ワークフローの本体です。configure のとき、出力ディレクトリに snakefile としてコピーされます。
+ - data/default.ini ... gcat_wirkflow の configure ファイル雛形です。設定ファイルのセクション、オプションおよびデフォルト値を定義します。
  - resource/xx.py ... 各ステージの実行スクリプトを作成します。
  - configure.py ... congiure のとき、config.yml を作成します。 (出力ディレクトリの作成や bam と fastq のリンク作成も行います)
  - sample_conf.py ... サンプルシート解読を行います。
@@ -20,7 +21,7 @@ scripts/gcat_workflow/cores ディレクトリ配下は共通関数です。
 
 １．各タスクは "gcat_runner" で実行します。  
 各ステージ (resourceディレクトリ配下) ではこの "gcat_runner" に入力するための shell_xx.sh, singularity_xx.sh, conf_xx.yml を作成します。  
-まずは手動で shell_xx.sh, singularity_xx.sh, conf_x.yml 3点セットを作成し、 "gcat_runner" で正しく動作することを確認したのち、ソースコードの編集を行うのが良いでしょう。
+まずは手動で shell_xx.sh, singularity_xx.sh, conf_xx.yml 3点セットを作成し、 "gcat_runner" で正しく動作することを確認したのち、ソースコードの編集を行うのが良いでしょう。
 
 ２．実際のワークフローは snakefile と config.yml で制御します。  
 各ワークフローの config.py では config.yml を生成しています。  
@@ -43,7 +44,6 @@ analysis stage をステージに合わせて編集します。
 
 mutation や qc ステージなど既存のステージを参考に、追加するステージをコールするよう変更します。  
 ペアのノーマルサンプルやコントロールパネルがない場合は、rna/expression をもとにするのが良いでしょう。  
-※ dna/qc は bamstats と coverage に分岐したのち、merge する 3 ステップですので、すなおなルートではありません。  
 
 ３．scripts/gcat_workflow/xx/resource 配下にステージを追加します。
 
@@ -56,9 +56,9 @@ mutation や qc など既存ステージを参考にステージを追加しま�
 ## 新しいワークフローを追加する
 
 １．ワークフロー名を決める  
-→ここでは somatic とします。
+→ここでは new_flow とします。
 
-２．scripts/gcat_workflow/ ディレクトリ配下に somatic ディレクトリを作成し、既存のワークフローディレクトリの中身を一式コピーする。  
+２．scripts/gcat_workflow/ ディレクトリ配下に new_flow ディレクトリを作成し、既存のワークフローディレクトリの中身を一式コピーする。  
 
 コピーする元は作成するワークフローの特徴によって決めるとよいでしょう。
 
@@ -68,33 +68,33 @@ mutation や qc など既存ステージを参考にステージを追加しま�
 
 →ここではdnaディレクトリをコピーするものとします。
 
-３．scripts/gcat_workflow/somatic/sample_conf.py を編集します。
+３．scripts/gcat_workflow/new_flow/sample_conf.py を編集します。
 
 ステージに合わせて変更します。  
 上述の「既存のワークフローに対し新しいステージを追加する」を参照してください。
 
-４．scripts/gcat_workflow/somatic/configure.py を編集します。
+４．scripts/gcat_workflow/new_flow/configure.py を編集します。
 
-"gcat_workflow.dna" を "gcat_workflow.somatic" に変更します。
+"gcat_workflow.dna" を "gcat_workflow.new_flow" に変更します。
 
 さらに、ステージに合わせて変更します。
 上述の「既存のワークフローに対し新しいステージを追加する」を参照してください。
 
-５．scripts/gcat_workflow/somatic/resource 配下にステージを追加します。
+５．scripts/gcat_workflow/new_flow/resource 配下にステージを追加します。
 
 上述の「既存のステージを仕様変更する」を参照してください。
 
-６．scripts/gcat_workflow/somatic/data/snakemake.txt を編集します。
+６．scripts/gcat_workflow/new_flow/data/snakemake.txt を編集します。
 
 上述の「既存のワークフローに対し新しいステージを追加する」を参照してください。
 
 ７．scripts/gcat_workflow/configure_if.py を編集します。
 
-somatic ルートを追加します。
+new_flow ルートを追加します。
 
 ８．gcat_workflow を編集します。
 
-'analysis_type' に 'somatic' を追加します。
+'analysis_type' に 'new_flow' を追加します。
 
 ## TIPS
 
