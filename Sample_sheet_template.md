@@ -98,10 +98,6 @@ tumor1
 [collect_multiple_metrics]
 tumor1
 
-[mutectcaller_parabricks]
-# tumor,controlの順に , 区切りで記述する
-tumor1,normal1
-
 [manta]
 # tumor,controlの順に , 区切りで記述する
 tumor1,normal1
@@ -122,14 +118,6 @@ tumor1,normal1,list1
 # コントロールパネルが存在しない場合
 # tumor1,normal1,None と記述する
 
-# --------------------------
-# 3. コントロールパネル
-# --------------------------
-[controlpanel]
-# panel名,sample1,sample2,... の順に , 区切りで記述する
-list1,pool1,pool2,pool3
-```
-
 # ------------------------------------
 # 3. データ解析 (MutectCaller)
 # ------------------------------------
@@ -137,11 +125,19 @@ list1,pool1,pool2,pool3
 # [readgroup] に記載する
 
 [mutectcaller_parabricks]
+# tumor,controlの順に , 区切りで記述する
 tumor1,normal1
 
 [readgroup]
 tumor1,/path/to/tumor1.metadata.txt
 normal1,/path/to/normal1.metadata.txt
+
+# --------------------------
+# 4. コントロールパネル
+# --------------------------
+[controlpanel]
+# panel名,sample1,sample2,... の順に , 区切りで記述する
+list1,pool1,pool2,pool3
 ```
 
 リードグループファイルの記載例

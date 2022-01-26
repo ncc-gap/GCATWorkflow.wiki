@@ -73,7 +73,7 @@ GenomonPipeline よりは GenomonPipeline_cloud に近いです。
 
  1. parabricks との対応  
 
-GCATWorkflowはparabricksに対応していますが、parabricksが無いときはGATKのコマンドを使用するように設計しています。
+GCATWorkflowはparabricksに対応していますが、parabricksが無いときはGATKのコマンドを使用するように設計しています。  
 サンプルシートとconfigファイルの [section] の対応は以下です。
 
 ![](images/parabricks_table.png)

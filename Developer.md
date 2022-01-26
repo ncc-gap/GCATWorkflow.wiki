@@ -62,11 +62,10 @@ mutation や qc など既存ステージを参考にステージを追加しま�
 
 コピーする元は作成するワークフローの特徴によって決めるとよいでしょう。
 
- - DNA でペアリード固定、出力は bam → dna/ ディレクトリ
- - DNA でペアリード固定、出力は cram → germ/ ディレクトリ
+ - DNA でペアリード固定、出力は cram → germline/ ディレクトリもしくは somatic/ ディレクトリ
  - RNA でシングルリードもある。 → rna/ ディレクトリ
 
-→ここではdnaディレクトリをコピーするものとします。
+→ここではgermlineディレクトリをコピーするものとします。
 
 ３．scripts/gcat_workflow/new_flow/sample_conf.py を編集します。
 
@@ -75,7 +74,7 @@ mutation や qc など既存ステージを参考にステージを追加しま�
 
 ４．scripts/gcat_workflow/new_flow/configure.py を編集します。
 
-"gcat_workflow.dna" を "gcat_workflow.new_flow" に変更します。
+"gcat_workflow.germline" を "gcat_workflow.new_flow" に変更します。
 
 さらに、ステージに合わせて変更します。
 上述の「既存のワークフローに対し新しいステージを追加する」を参照してください。
