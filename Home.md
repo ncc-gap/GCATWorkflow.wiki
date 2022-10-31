@@ -102,6 +102,7 @@ gcat_workflow {germline | somatic | rna} /path/to/samplesheet.csv ${output_dir} 
  - DRMAA (デフォルト)
  - qsub
  - slurm
+ - bash (v3.1.16以降)
 
 ６．出力先ディレクトリに移動して snakemake コマンドを実行します。
 
