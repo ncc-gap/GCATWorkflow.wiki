@@ -107,16 +107,12 @@ tumor1,normal1
 tumor1,normal1
 
 [genomon_mutation_call]
-# tumor,control,コントロールパネルの順に , 区切りで記述する
-tumor1,normal1,list1
-# コントロールパネルが存在しない場合
-# tumor1,normal1,None と記述する
+# tumor,controlの順に , 区切りで記述する
+tumor1,normal1
 
 [genomon_sv]
-# tumor,control,コントロールパネルの順に , 区切りで記述する
-tumor1,normal1,list1
-# コントロールパネルが存在しない場合
-# tumor1,normal1,None と記述する
+# tumor,controlの順に , 区切りで記述する
+tumor1,normal1
 
 # ------------------------------------
 # 3. データ解析 (MutectCaller)
@@ -131,13 +127,6 @@ tumor1,normal1
 [readgroup]
 tumor1,/path/to/tumor1.metadata.txt
 normal1,/path/to/normal1.metadata.txt
-
-# --------------------------
-# 4. コントロールパネル
-# --------------------------
-[controlpanel]
-# panel名,sample1,sample2,... の順に , 区切りで記述する
-list1,pool1,pool2,pool3
 ```
 
 リードグループファイルの記載例
