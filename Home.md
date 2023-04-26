@@ -30,7 +30,7 @@ parabricks が使用可能な環境ではparabricks が使用可能になりま�
 
 ![](images/dag_germline.png)
 
- 3. somatic ワークフロー  (開発中)
+ 3. somatic ワークフロー
 [parabrics 互換スクリプト](https://github.com/kyamamot/module_box/tree/master/compat-parabricks) を使用したワークフローです。  
 アラインメントステージで cram を作成します。  
 
